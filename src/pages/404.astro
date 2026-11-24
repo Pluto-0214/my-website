@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="页面未找到 | 个人主页" description="页面未找到。">
+  <main class="not-found">
+    <div class="not-found-card">
+      <p class="section-kicker">404 / 页面未找到</p>
+      <h1>这里没有你要找的页面</h1>
+      <p>可能是链接写错了，也可能这一页还没有整理好。</p>
+      <div class="not-found-actions">
+        <a class="btn btn-primary" href="/">返回个人主页</a>
+        <a class="btn btn-ghost" href="/wiki/">进入 Wiki</a>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

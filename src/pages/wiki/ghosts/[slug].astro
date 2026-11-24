@@ -1,0 +1,83 @@
+---
+import WikiLayout from '../../../layouts/WikiLayout.astro';
+import { ghosts } from '../../../lib/content.js';
+
+export function getStaticPaths() {
+  return ghosts.map((ghost, index) => ({
+    params: { slug: ghost.slug },
+    props: {
+      ghost,
+      prev: index > 0 ? ghosts[index - 1] : null,
+      next: index < ghosts.length - 1 ? ghosts[index + 1] : null
+    }
+  }));
+}
+
+const { ghost, prev, next } = Astro.props;
+---
+
+<WikiLayout title={`${ghost.title}（${ghost.englishName}）| 恐鬼症中文 Wiki`} description={ghost.summary}>
+  <div class="wiki-container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">个人主页</a>
+      <span aria-hidden="true">/</span>
+      <a href="/wiki/">Wiki 首页</a>
+      <span aria-hidden="true">/</span>
+      <a href="/wiki/ghosts/">鬼魂图鉴</a>
+      <span aria-hidden="true">/</span>
+      <span>{ghost.title}</span>
+    </nav>
+
+    <article class="wiki-detail">
+      <div class="detail-grid">
+        <aside class="detail-aside">
+          <div class="ghost-portrait" aria-hidden="true">
+            <span>{ghost.title.slice(0, 1)}</span>
+          </div>
+
+          <section class="evidence-block" aria-labelledby="evidence-title">
+            <p class="mini-label" id="evidence-title">出现的证据</p>
+            <div class="evidence-list">
+              {ghost.evidenceLabels.map((evidence) => (
+                <span style={`--pill-color:${evidence.color}`}>{evidence.label}</span>
+              ))}
+            </div>
+            <dl class="detail-facts">
+              <div><dt>资料状态</dt><dd>{ghost.statusLabel}</dd></div>
+              <div><dt>内容基线</dt><dd>{ghost.contentUpdated}</dd></div>
+              <div><dt>最后核对</dt><dd>{ghost.lastVerified}</dd></div>
+            </dl>
+          </section>
+        </aside>
+
+        <div>
+          <header class="detail-title">
+            <p class="section-kicker">鬼魂图鉴 / {String(ghost.order).padStart(2, '0')}</p>
+            <h1>{ghost.title}</h1>
+            <p class="detail-en">{ghost.englishName}</p>
+            <p class="detail-summary">{ghost.summary}</p>
+            <div class="item-hero-meta">
+              <span class={`status-badge status-badge--${ghost.status}`}>{ghost.statusLabel}</span>
+              {ghost.evidenceLabels.map((evidence) => (
+                <span class="evidence-pill" style={`--pill-color:${evidence.color}`}>{evidence.label}</span>
+              ))}
+            </div>
+          </header>
+
+          <div class="detail-content markdown" set:html={ghost.html} />
+
+          <nav class="detail-nav" aria-label="上一篇与下一篇">
+            {prev ? <a href={`/wiki/ghosts/${prev.slug}/`}>← {prev.title}</a> : <span class="is-disabled">← 已经是第一只</span>}
+            <a href="/wiki/ghosts/">返回图鉴</a>
+            {next ? <a href={`/wiki/ghosts/${next.slug}/`}>{next.title} →</a> : <span class="is-disabled">已经是最后一只 →</span>}
+          </nav>
+
+          <p class="wiki-note">
+            <strong>资料说明：</strong>
+            <span>本页内容基于 2026-10-09 的游戏资料与用户参考整理，2026-11-24 游戏更新后仍需复核。来源：{ghost.sources.join('；')}。</span>
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+</WikiLayout>

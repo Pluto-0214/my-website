@@ -1,0 +1,82 @@
+---
+import WikiLayout from '../../../layouts/WikiLayout.astro';
+import { items } from '../../../lib/content.js';
+
+export function getStaticPaths() {
+  return items.map((item, index) => ({
+    params: { slug: item.slug },
+    props: {
+      item,
+      prev: index > 0 ? items[index - 1] : null,
+      next: index < items.length - 1 ? items[index + 1] : null
+    }
+  }));
+}
+
+const { item, prev, next } = Astro.props;
+---
+
+<WikiLayout title={`${item.title}（${item.englishName}）| 恐鬼症中文 Wiki`} description={item.summary}>
+  <div class="wiki-container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">个人主页</a>
+      <span aria-hidden="true">/</span>
+      <a href="/wiki/">Wiki 首页</a>
+      <span aria-hidden="true">/</span>
+      <a href="/wiki/items/">道具图鉴</a>
+      <span aria-hidden="true">/</span>
+      <span>{item.title}</span>
+    </nav>
+
+    <article class="wiki-detail">
+      <div class="item-detail-grid">
+        <div>
+          <header class="item-hero">
+            <div class="item-hero-icon" aria-hidden="true">{item.title.slice(0, 1)}</div>
+            <div>
+              <p class="section-kicker">道具图鉴 / {String(item.order).padStart(2, '0')}</p>
+              <h1>{item.title}</h1>
+              <p class="detail-en">{item.englishName}</p>
+              <p class="detail-summary">{item.summary}</p>
+              <div class="item-hero-meta">
+                <span class="status-badge status-badge--review">待复核</span>
+                <span class="evidence-pill" style="--pill-color:#0891b2">{item.category}</span>
+                <span class="evidence-pill" style="--pill-color:#2563eb">{item.price}</span>
+              </div>
+            </div>
+          </header>
+
+          <section class="tier-panel" aria-labelledby="tier-title">
+            <h2 id="tier-title">等级与数据</h2>
+            <table class="tier-table">
+              <thead><tr><th>等级</th><th>解锁</th><th>说明</th></tr></thead>
+              <tbody>
+                {item.tiers.map((tier) => (
+                  <tr><td>{tier.level}</td><td>{tier.unlock}</td><td>{tier.detail}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+
+          <div class="detail-content markdown" set:html={item.html} />
+
+          <nav class="detail-nav" aria-label="上一篇与下一篇">
+            {prev ? <a href={`/wiki/items/${prev.slug}/`}>← {prev.title}</a> : <span class="is-disabled">← 已经是第一个</span>}
+            <a href="/wiki/items/">返回图鉴</a>
+            {next ? <a href={`/wiki/items/${next.slug}/`}>{next.title} →</a> : <span class="is-disabled">已经是最后一个 →</span>}
+          </nav>
+        </div>
+
+        <aside class="item-aside">
+          <div class="item-aside-card">
+            <h2>资料状态</h2>
+            <p>本页数据基于 2026-10-09 的参考图整理。2026-11-24 游戏更新后，价格、解锁等级和范围可能需要重新核对。</p>
+            <ul class="source-list">
+              {item.sources.map((source) => <li>{source}</li>)}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </div>
+</WikiLayout>

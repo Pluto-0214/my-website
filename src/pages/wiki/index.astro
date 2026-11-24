@@ -1,0 +1,136 @@
+---
+import WikiLayout from '../../layouts/WikiLayout.astro';
+import { ghosts, items, ghostStats, itemStats } from '../../lib/content.js';
+
+const featuredGhosts = ghosts.filter((ghost) => ghost.status === 'complete').slice(0, 4);
+---
+
+<WikiLayout title="恐鬼症中文 Wiki | 鬼魂与道具图鉴" description="恐鬼症中文 Wiki：15 只鬼魂与 7 个道具的首批图鉴，支持证据筛选与中英文搜索。">
+  <section class="wiki-hero">
+    <div class="wiki-container wiki-hero-inner">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>非官方粉丝 Wiki · 持续更新</p>
+        <h1>恐鬼症<br /><span>中文资料站</span></h1>
+        <p class="wiki-hero-desc">一个由玩家维护的恐鬼症资料库。先从鬼魂图鉴和道具图鉴开始，把证据、特性和使用技巧整理成方便查阅的中文页面。</p>
+        <div class="wiki-version">
+          <span>内容基线：<strong>2026-10-09</strong></span>
+          <span>Steam Build：<strong>25811160</strong></span>
+          <span>2026-11-24 游戏更新后待复核</span>
+        </div>
+      </div>
+      <div class="wiki-stats" aria-label="Wiki 收录统计">
+        <div class="wiki-stat"><strong>{ghostStats.total}</strong><span>首批鬼魂</span></div>
+        <div class="wiki-stat"><strong>{itemStats.total}</strong><span>首批道具</span></div>
+        <div class="wiki-stat"><strong>{ghostStats.complete}</strong><span>资料较完整</span></div>
+        <div class="wiki-stat"><strong>{ghostStats.draft}</strong><span>待补充 / 复核</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wiki-container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">个人主页</a>
+      <span aria-hidden="true">/</span>
+      <span>Wiki 首页</span>
+    </nav>
+
+    <section class="wiki-section" aria-labelledby="categories-title">
+      <div class="wiki-section-head">
+        <div>
+          <p class="section-kicker">图鉴入口</p>
+          <h2 id="categories-title">先查什么？</h2>
+          <p>首批只做鬼魂和道具，地图、诅咒道具暂时不收录。</p>
+        </div>
+      </div>
+
+      <div class="wiki-category-grid">
+        <a class="wiki-category-card" href="/wiki/ghosts/">
+          <span class="wiki-category-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 20V10a7 7 0 0 1 14 0v10l-2.5-2-2.5 2-2-2-2 2L7.5 18 5 20Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /><path d="M9 11h.01M15 11h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+          </span>
+          <h3>鬼魂图鉴</h3>
+          <p>按证据组合筛选，快速缩小怀疑范围。每只鬼魂有独立页面，包含证据、特征和应对。</p>
+          <div class="wiki-category-foot"><span>已收录 <strong>{ghostStats.total}</strong> 只</span><span>进入图鉴 →</span></div>
+        </a>
+
+        <a class="wiki-category-card" href="/wiki/items/">
+          <span class="wiki-category-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 8h16v11H4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M8 13h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+          </span>
+          <h3>道具图鉴</h3>
+          <p>查看探测、防御和照明道具的等级、价格、范围与使用技巧，先收录 7 个常用道具。</p>
+          <div class="wiki-category-foot"><span>已收录 <strong>{itemStats.total}</strong> 个</span><span>进入图鉴 →</span></div>
+        </a>
+      </div>
+
+      <div class="wiki-note">
+        <strong>资料说明：</strong>
+        <span>首批内容基于 2026-10-09 的游戏资料和参考图整理。2026-11-24 游戏更新后，证据、价格和数值可能需要复核；标有“资料整理中 / 待复核”的页面会继续补充。</span>
+      </div>
+    </section>
+
+    <section class="wiki-section" aria-labelledby="featured-title">
+      <div class="wiki-section-head">
+        <div>
+          <p class="section-kicker">先看这几只</p>
+          <h2 id="featured-title">资料较完整的鬼魂</h2>
+          <p>这四只鬼魂有较完整的参考总结，优先做成了可阅读的详情页。</p>
+        </div>
+        <a class="wiki-section-link" href="/wiki/ghosts/">查看全部 15 只 →</a>
+      </div>
+
+      <div class="ghost-grid ghost-grid--featured">
+        {featuredGhosts.map((ghost) => (
+          <article class="ghost-card">
+            <a class="ghost-avatar" href={`/wiki/ghosts/${ghost.slug}/`} aria-label={`查看${ghost.title}详情`}>
+              <span aria-hidden="true">{ghost.title.slice(0, 1)}</span>
+            </a>
+            <div class="ghost-card-body">
+              <div class="ghost-card-top">
+                <div><h3>{ghost.title}</h3><p class="ghost-en">{ghost.englishName}</p></div>
+                <span class={`status-badge status-badge--${ghost.status}`}>{ghost.statusLabel}</span>
+              </div>
+              <p class="summary">{ghost.summary}</p>
+              <div class="evidence-row">
+                {ghost.evidenceLabels.map((evidence) => (
+                  <span class="evidence-pill" style={`--pill-color:${evidence.color}`}>{evidence.label}</span>
+                ))}
+              </div>
+              <div class="ghost-card-foot">
+                <span>鬼魂图鉴</span>
+                <a href={`/wiki/ghosts/${ghost.slug}/`}>查看详情 →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="wiki-section" aria-labelledby="how-title">
+      <div class="wiki-section-head">
+        <div>
+          <p class="section-kicker">使用方式</p>
+          <h2 id="how-title">怎么用这个 Wiki</h2>
+        </div>
+      </div>
+
+      <div class="wiki-category-grid">
+        <article class="wiki-category-card">
+          <span class="wiki-category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m4 17 6-6-6-6M12 19h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <h3>先选证据</h3>
+          <p>在鬼魂图鉴里选择你已经确认的证据，页面会自动过滤并显示匹配的鬼魂。</p>
+        </article>
+        <article class="wiki-category-card">
+          <span class="wiki-category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg></span>
+          <h3>再看细节</h3>
+          <p>进入鬼魂详情页，查看证据、特征、弱点与应对。资料状态会标在标题旁。</p>
+        </article>
+        <article class="wiki-category-card">
+          <span class="wiki-category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 6h10a4 4 0 0 1 0 8H7a4 4 0 0 0 0 8h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg></span>
+          <h3>注意版本</h3>
+          <p>恐鬼症持续更新。页面上的内容会标注版本基线，游戏更新后请以最新实测为准。</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</WikiLayout>

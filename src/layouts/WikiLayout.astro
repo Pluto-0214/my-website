@@ -1,0 +1,66 @@
+﻿---
+import BaseLayout from './BaseLayout.astro';
+
+const {
+  title = '恐鬼症中文 Wiki',
+  description = '恐鬼症中文 Wiki：鬼魂图鉴、证据筛选与道具资料。'
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} bodyClass="wiki-body">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="/wiki/" aria-label="返回 Wiki 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="m10 11 5 5-5 5M18 21h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>恐鬼症 Wiki</strong>
+          <small>中文资料站</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Wiki 导航">
+        <a class="nav-link" href="/">个人主页</a>
+        <a class="nav-link" href="/wiki/">Wiki 首页</a>
+        <a class="nav-link" href="/wiki/ghosts/">鬼魂图鉴</a>
+        <a class="nav-link" href="/wiki/items/">道具图鉴</a>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-label="打开导航菜单" aria-controls="site-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" aria-hidden="true"></div>
+
+  <main id="main" class="wiki-main">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> TC · 非官方粉丝 Wiki</p>
+      <p class="footer-links">
+        <a href="/">个人主页</a>
+        <span aria-hidden="true">·</span>
+        <a href="/wiki/ghosts/">鬼魂图鉴</a>
+        <span aria-hidden="true">·</span>
+        <a href="/wiki/items/">道具图鉴</a>
+        <span aria-hidden="true">·</span>
+        <span>ICP备案号：待备案</span>
+      </p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </button>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</BaseLayout>

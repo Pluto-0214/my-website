@@ -1,0 +1,149 @@
+---
+import WikiLayout from '../../../layouts/WikiLayout.astro';
+import { ghosts } from '../../../lib/content.js';
+import { evidenceTypes } from '../../../data/evidence.js';
+---
+
+<WikiLayout title="鬼魂图鉴 | 恐鬼症中文 Wiki" description="恐鬼症 15 只鬼魂的首批图鉴，支持按证据筛选和中英文名搜索。">
+  <div class="wiki-container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">个人主页</a>
+      <span aria-hidden="true">/</span>
+      <a href="/wiki/">Wiki 首页</a>
+      <span aria-hidden="true">/</span>
+      <span>鬼魂图鉴</span>
+    </nav>
+
+    <header class="wiki-page-head">
+      <div>
+        <p class="section-kicker">鬼魂图鉴</p>
+        <h1>根据证据，缩小怀疑范围</h1>
+        <p>选择你已经确认的证据，页面会筛出同时具备这些证据的鬼魂。当前收录首批 15 只，资料会随游戏版本继续核对。</p>
+      </div>
+      <span class="wiki-count">已收录 {ghosts.length} 只</span>
+    </header>
+
+    <section aria-label="鬼魂筛选">
+      <div class="wiki-toolbar">
+        <label class="wiki-search">
+          <span class="sr-only">搜索鬼魂</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7" /><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+          <input id="ghost-search" type="search" placeholder="搜索中文名 / 英文名，例如：雾影、Deogen" autocomplete="off" />
+        </label>
+
+        <div class="evidence-filter" aria-label="按证据筛选">
+          {evidenceTypes.map((evidence) => (
+            <button class="evidence-chip" type="button" data-evidence={evidence.id} style={`--chip-color:${evidence.color}`} aria-pressed="false">
+              {evidence.label}
+            </button>
+          ))}
+          <button class="filter-reset" type="button" id="filter-reset">清空</button>
+        </div>
+
+        <p class="filter-summary" id="filter-summary">当前显示全部 {ghosts.length} 只鬼魂。最多建议同时选择 3 个证据。</p>
+      </div>
+
+      <div class="ghost-grid" id="ghost-grid">
+        {ghosts.map((ghost) => (
+          <article
+            class="ghost-card"
+            data-name={`${ghost.title} ${ghost.englishName}`.toLowerCase()}
+            data-evidence={ghost.evidence.join(' ')}
+          >
+            <a class="ghost-avatar" href={`/wiki/ghosts/${ghost.slug}/`} aria-label={`查看${ghost.title}详情`}>
+              <span aria-hidden="true">{ghost.title.slice(0, 1)}</span>
+            </a>
+            <div class="ghost-card-body">
+              <div class="ghost-card-top">
+                <div>
+                  <h3><a href={`/wiki/ghosts/${ghost.slug}/`}>{ghost.title}</a></h3>
+                  <p class="ghost-en">{ghost.englishName}</p>
+                </div>
+                <span class={`status-badge status-badge--${ghost.status}`}>{ghost.statusLabel}</span>
+              </div>
+              <p class="summary">{ghost.summary}</p>
+              <div class="evidence-row">
+                {ghost.evidenceLabels.map((evidence) => (
+                  <span class="evidence-pill" style={`--pill-color:${evidence.color}`}>{evidence.label}</span>
+                ))}
+              </div>
+              <div class="ghost-card-foot">
+                <span>{ghost.sources?.[0] || '资料整理中'}</span>
+                <a href={`/wiki/ghosts/${ghost.slug}/`}>查看详情 →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="ghost-empty" id="ghost-empty">没有同时符合这些证据的鬼魂。试试减少一个筛选条件，或清空证据。</div>
+    </section>
+
+    <p class="wiki-note" style="margin-bottom:48px">
+      <strong>版本提醒：</strong>
+      <span>2026-11-24 游戏更新后，部分鬼魂的证据和机制可能发生变化。标有“资料整理中”的条目仍在核对，请以游戏内实测为准。</span>
+    </p>
+  </div>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.ghost-card'));
+    const chips = Array.from(document.querySelectorAll('.evidence-chip'));
+    const searchInput = document.getElementById('ghost-search');
+    const summary = document.getElementById('filter-summary');
+    const empty = document.getElementById('ghost-empty');
+    const reset = document.getElementById('filter-reset');
+    const active = new Set();
+
+    const applyFilter = () => {
+      const query = (searchInput?.value || '').trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const name = card.dataset.name || '';
+        const evidence = (card.dataset.evidence || '').split(' ').filter(Boolean);
+        const matchesQuery = !query || name.includes(query);
+        const matchesEvidence = [...active].every((id) => evidence.includes(id));
+        const show = matchesQuery && matchesEvidence;
+        card.classList.toggle('is-hidden', !show);
+        if (show) visible += 1;
+      });
+
+      if (summary) {
+        if (active.size === 0 && !query) {
+          summary.textContent = `当前显示全部 ${cards.length} 只鬼魂。最多建议同时选择 3 个证据。`;
+        } else {
+          summary.textContent = `已选择 ${active.size} 个证据${query ? `，搜索“${query}”` : ''}，匹配 ${visible} 只鬼魂。`;
+        }
+      }
+
+      if (empty) empty.classList.toggle('is-visible', visible === 0);
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const id = chip.dataset.evidence;
+        if (!id) return;
+        if (active.has(id)) active.delete(id);
+        else active.add(id);
+        const isActive = active.has(id);
+        chip.classList.toggle('is-active', isActive);
+        chip.setAttribute('aria-pressed', String(isActive));
+        applyFilter();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilter);
+
+    reset?.addEventListener('click', () => {
+      active.clear();
+      chips.forEach((chip) => {
+        chip.classList.remove('is-active');
+        chip.setAttribute('aria-pressed', 'false');
+      });
+      if (searchInput) searchInput.value = '';
+      applyFilter();
+    });
+
+    applyFilter();
+  </script>
+</WikiLayout>

@@ -1,0 +1,67 @@
+﻿---
+import BaseLayout from './BaseLayout.astro';
+
+const {
+  title = 'TC | 计算机专业学生 · 个人主页',
+  description = '计算机专业学生的个人主页，记录项目、证书和成长轨迹。'
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} bodyClass="personal-body">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="返回个人主页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="m10 11 5 5-5 5M18 21h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>TC</strong>
+          <small>个人主页</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a class="nav-link" href="#about">关于</a>
+        <a class="nav-link" href="#education">教育</a>
+        <a class="nav-link" href="#skills">技能</a>
+        <a class="nav-link" href="#projects">项目</a>
+        <a class="nav-link" href="#certificates">证书</a>
+        <a class="nav-link nav-link--wiki" href="/wiki/">Wiki</a>
+        <a class="nav-link nav-link--cta" href="#contact">联系我</a>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-label="打开导航菜单" aria-controls="site-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" aria-hidden="true"></div>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> TC · 个人主页 + 恐鬼症 Wiki</p>
+      <p class="footer-links">
+        <a href="/wiki/">恐鬼症 Wiki</a>
+        <span aria-hidden="true">·</span>
+        <a href="#top">回到顶部</a>
+        <span aria-hidden="true">·</span>
+        <span>ICP备案号：待备案</span>
+      </p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </button>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</BaseLayout>

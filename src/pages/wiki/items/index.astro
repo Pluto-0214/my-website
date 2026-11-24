@@ -1,0 +1,131 @@
+---
+import WikiLayout from '../../../layouts/WikiLayout.astro';
+import { items } from '../../../lib/content.js';
+
+const categories = [...new Set(items.map((item) => item.category))];
+---
+
+<WikiLayout title="道具图鉴 | 恐鬼症中文 Wiki" description="恐鬼症 7 个常用道具的首批图鉴，包含等级、价格、范围与使用技巧。">
+  <div class="wiki-container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="/">个人主页</a>
+      <span aria-hidden="true">/</span>
+      <a href="/wiki/">Wiki 首页</a>
+      <span aria-hidden="true">/</span>
+      <span>道具图鉴</span>
+    </nav>
+
+    <header class="wiki-page-head">
+      <div>
+        <p class="section-kicker">道具图鉴</p>
+        <h1>先带对装备，再进鬼屋</h1>
+        <p>首批收录 7 个常用道具：熏香、十字架、通灵盒、EMF、点阵、盐和火光。每个道具都有独立详情页。</p>
+      </div>
+      <span class="wiki-count">已收录 {items.length} 个</span>
+    </header>
+
+    <section aria-label="道具筛选">
+      <div class="wiki-toolbar">
+        <label class="wiki-search">
+          <span class="sr-only">搜索道具</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7" /><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+          <input id="item-search" type="search" placeholder="搜索道具，例如：熏香、十字架、EMF" autocomplete="off" />
+        </label>
+
+        <div class="evidence-filter" aria-label="按类型筛选">
+          <button class="evidence-chip is-active" type="button" data-category="" style="--chip-color:#0891b2" aria-pressed="true">全部</button>
+          {categories.map((category) => (
+            <button class="evidence-chip" type="button" data-category={category} style="--chip-color:#2563eb" aria-pressed="false">{category}</button>
+          ))}
+          <button class="filter-reset" type="button" id="item-reset">清空</button>
+        </div>
+
+        <p class="filter-summary" id="item-summary">当前显示全部 {items.length} 个道具。</p>
+      </div>
+
+      <div class="item-grid" id="item-grid">
+        {items.map((item) => (
+          <article class="item-card" data-name={`${item.title} ${item.englishName}`.toLowerCase()} data-category={item.category}>
+            <a class="item-icon" href={`/wiki/items/${item.slug}/`} aria-label={`查看${item.title}详情`} aria-hidden="true">{item.title.slice(0, 1)}</a>
+            <div class="item-card-body">
+              <div class="ghost-card-top">
+                <div><h3><a href={`/wiki/items/${item.slug}/`}>{item.title}</a></h3><p class="item-en">{item.englishName}</p></div>
+                <span class="status-badge status-badge--review">{item.status === 'review' ? '待复核' : '资料整理中'}</span>
+              </div>
+              <p class="summary">{item.summary}</p>
+              <div class="item-card-meta">
+                <span>{item.category}</span>
+                <span>{item.price}</span>
+                <span>{item.tiers.length} 个等级</span>
+              </div>
+              <div class="item-card-foot">
+                <span>道具图鉴</span>
+                <a href={`/wiki/items/${item.slug}/`}>查看详情 →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="ghost-empty" id="item-empty">没有匹配的道具，试试换一个关键词或类型。</div>
+    </section>
+
+    <p class="wiki-note" style="margin-bottom:48px">
+      <strong>版本提醒：</strong>
+      <span>道具价格、解锁等级和范围基于 2026-10-09 的参考图整理。2026-11-24 游戏更新后需要重新核对。</span>
+    </p>
+  </div>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.item-card'));
+    const chips = Array.from(document.querySelectorAll('.evidence-chip[data-category]'));
+    const searchInput = document.getElementById('item-search');
+    const summary = document.getElementById('item-summary');
+    const empty = document.getElementById('item-empty');
+    const reset = document.getElementById('item-reset');
+    let activeCategory = '';
+
+    const applyFilter = () => {
+      const query = (searchInput?.value || '').trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const name = card.dataset.name || '';
+        const category = card.dataset.category || '';
+        const show = (!query || name.includes(query)) && (!activeCategory || category === activeCategory);
+        card.classList.toggle('is-hidden', !show);
+        if (show) visible += 1;
+      });
+
+      if (summary) summary.textContent = `当前显示 ${visible} 个道具。`;
+      if (empty) empty.classList.toggle('is-visible', visible === 0);
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeCategory = chip.dataset.category || '';
+        chips.forEach((item) => {
+          const isActive = item === chip;
+          item.classList.toggle('is-active', isActive);
+          item.setAttribute('aria-pressed', String(isActive));
+        });
+        applyFilter();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilter);
+
+    reset?.addEventListener('click', () => {
+      activeCategory = '';
+      chips.forEach((chip) => {
+        const isActive = chip.dataset.category === '';
+        chip.classList.toggle('is-active', isActive);
+        chip.setAttribute('aria-pressed', String(isActive));
+      });
+      if (searchInput) searchInput.value = '';
+      applyFilter();
+    });
+
+    applyFilter();
+  </script>
+</WikiLayout>
