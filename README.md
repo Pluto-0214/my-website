@@ -1,4 +1,4 @@
-﻿# 个人主页 + 恐鬼症中文 Wiki
+# 个人主页 + 恐鬼症中文 Wiki
 
 这是“个人介绍网站 + 游戏 Wiki”的第一版实现。
 
@@ -9,6 +9,7 @@
 - Astro 7
 - Markdown + gray-matter + marked
 - 原生 CSS + 少量原生 JavaScript
+- 个人主页标题字体：ZCOOL KuaiLe（SIL OFL 1.1，自托管于 `public/fonts/`）
 - 无后端、无数据库、无登录
 - 构建产物为静态 `dist/`，后续由 Nginx 托管
 

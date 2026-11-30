@@ -4278,3 +4278,37 @@ body.nav-open {
     background: #eef8ff;
   }
 }
+
+/* Self-hosted playful display font for the personal homepage */
+
+@font-face {
+  font-family: 'ZCOOL KuaiLe';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/zcool-kuaile.woff2') format('woff2');
+}
+
+.personal-body .brand-copy strong,
+.personal-body .hero h1,
+.personal-body .section-head h2,
+.personal-body .contact-copy h2,
+.personal-body .featured-project h3,
+.personal-body .about-card h3,
+.personal-body .timeline-card h3,
+.personal-body .skill-head h3,
+.personal-body .project-body h3,
+.personal-body .cert-card h3 {
+  font-family: 'ZCOOL KuaiLe', var(--font-sans);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.personal-body .hero h1 {
+  line-height: 1.06;
+}
+
+.personal-body .section-head h2,
+.personal-body .contact-copy h2 {
+  line-height: 1.22;
+}
