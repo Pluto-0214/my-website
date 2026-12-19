@@ -1,0 +1,48 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="AI 视频《画》 | 谭程" description="本学期使用 AI 工具制作的视频作品《画》">
+  <section class="section" id="project-detail" aria-labelledby="project-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-index">项目</span>
+        <div>
+          <p class="section-kicker">AI 创作</p>
+          <h1 id="project-title">AI 视频作品《画》</h1>
+          <p class="section-lead">本学期使用 AI 工具制作的视频作品，完成从创意、画面生成到剪辑的完整流程。</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>作品围绕“画”这一主题展开，尝试把文字创意转化为画面，再通过剪辑、配乐和节奏控制完成成片。制作过程中主要使用 AI 工具辅助生成画面和素材，再由作者筛选、调整和剪辑。</p>
+          <p>这个项目让我实践了 AI 辅助创作的完整流程，也练习了视频叙事、画面节奏和素材取舍。</p>
+          <ul class="project-points">
+            <li>AI 画面与素材生成</li>
+            <li>剪辑、配乐与成片输出</li>
+            <li>视频时长：约 55 秒</li>
+          </ul>
+          <p><a class="project-link" href="/#projects">← 返回项目经历</a></p>
+        </div>
+
+        <aside class="about-card reveal" aria-label="项目信息">
+          <h3>作品信息</h3>
+          <dl class="about-list">
+            <div><dt>类型</dt><dd>AI 视频</dd></div>
+            <div><dt>时长</dt><dd>约 55 秒</dd></div>
+            <div><dt>制作</dt><dd>AI 辅助 + 人工剪辑</dd></div>
+            <div><dt>年份</dt><dd>2026</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="reveal" style="margin-top: 28px;">
+        <video controls preload="metadata" poster="/images/ai-video-poster.png" style="width: 100%; max-height: 720px; border-radius: 22px; background: #0b1120;">
+          <source src="/media/hua.mp4" type="video/mp4" />
+          你的浏览器不支持 HTML5 视频，请下载视频文件观看。
+        </video>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
